@@ -82,8 +82,6 @@ allure_report:
   needs:
     - job: test_api
       artifacts: true
-    - job: test_ui
-      artifacts: true
   before_script:
     - npm install -g allure-commandline --save-dev
   script:

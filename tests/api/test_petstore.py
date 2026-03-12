@@ -7,7 +7,7 @@ from __future__ import annotations
 import allure
 import pytest
 
-from src.api.models import ApiResponse, Pet, PetStatus
+from src.api.models import ApiResponse, Pet, PetStatus, Category, Tag
 from src.api.pet_client import PetClient
 
 
@@ -51,7 +51,7 @@ def test_delete_pet(
     assert pet_id is not None, "У питомца должен быть ID для сценария удаления."
 
     with allure.step("Удалить питомца"):
-        response: ApiResponse = pet_client.delete_pet(pet_id)
+        response = pet_client.delete_pet(pet_id)
 
     assert response.status_code == 200
     assert (

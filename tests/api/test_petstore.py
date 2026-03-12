@@ -7,7 +7,7 @@ from __future__ import annotations
 import allure
 import pytest
 
-from src.api.models import ApiResponse, Pet, PetStatus, Category, Tag
+from src.api.models import Pet, PetStatus
 from src.api.pet_client import PetClient
 
 

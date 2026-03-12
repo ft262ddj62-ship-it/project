@@ -76,16 +76,13 @@ test_api:
 
 allure_report:
   stage: report
-  image: node:20-alpine
+  image: frankescobar/allure-docker-service
   needs:
     - job: test_api
       artifacts: true
-  before_script:
-    - npm install -g allure-commandline --save-dev
   script:
     - mkdir -p merged-allure-results
     - cp -r allure-results-api/* merged-allure-results/ || true
-    - cp -r allure-results-ui/* merged-allure-results/ || true
     - allure generate merged-allure-results --clean -o allure-report
   artifacts:
     when: always

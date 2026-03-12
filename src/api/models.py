@@ -21,14 +21,18 @@ class PetStatus(str, Enum):
 class Category(BaseModel):
     """Модель категории питомца."""
 
-    id: Optional[int] = Field(default=None, description="Уникальный идентификатор категории.")
+    id: Optional[int] = Field(
+        default=None, description="Уникальный идентификатор категории."
+    )
     name: str = Field(..., description="Название категории.")
 
 
 class Tag(BaseModel):
     """Модель тега питомца."""
 
-    id: Optional[int] = Field(default=None, description="Уникальный идентификатор тега.")
+    id: Optional[int] = Field(
+        default=None, description="Уникальный идентификатор тега."
+    )
     name: str = Field(..., description="Название тега.")
 
 
@@ -44,7 +48,9 @@ class Pet(BaseModel):
         tags: Необязательный список тегов питомца.
     """
 
-    id: Optional[int] = Field(default=None, description="Уникальный идентификатор питомца.")
+    id: Optional[int] = Field(
+        default=None, description="Уникальный идентификатор питомца."
+    )
     name: str = Field(..., description="Имя питомца.")
     status: PetStatus = Field(..., description="Статус питомца.")
     category: Optional[Category] = Field(
@@ -67,5 +73,3 @@ class ApiResponse(BaseModel):
     code: int = Field(..., description="Код ответа.")
     type: str | None = Field(default=None, description="Тип ответа.")
     message: str | None = Field(default=None, description="Человекочитаемое сообщение.")
-
-

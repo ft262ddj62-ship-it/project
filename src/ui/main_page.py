@@ -46,5 +46,3 @@ class MainPage(BasePage):
             Текстовое содержимое элемента‑заголовка.
         """
         return self.get_text(self._title_selector)
-
-

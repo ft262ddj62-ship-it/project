@@ -31,7 +31,9 @@ def playwright_browser(app_config: Config) -> Generator[Browser, None, None]:
 
 
 @pytest.fixture
-def browser_context(playwright_browser: Browser) -> Generator[BrowserContext, None, None]:
+def browser_context(
+    playwright_browser: Browser,
+) -> Generator[BrowserContext, None, None]:
     """Предоставить новый контекст браузера для каждого теста.
 
     Args:
@@ -113,5 +115,3 @@ def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo) -> None:
     """
     if "page" in item.fixturenames:
         setattr(item, f"rep_{call.when}", call)
-
-

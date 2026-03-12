@@ -35,10 +35,14 @@ def test_login_button_click(main_page: MainPage) -> None:
 
     main_page.click_login_button()
 
-    with allure.step("Проверить изменение URL или содержимого после клика по кнопке логина"):
+    with allure.step(
+        "Проверить изменение URL или содержимого после клика по кнопке логина"
+    ):
         new_url = main_page.url()
         # Пример ожидания: навигация на /login или изменение URL
-        assert new_url != initial_url, "URL должен измениться после клика по кнопке логина."
+        assert (
+            new_url != initial_url
+        ), "URL должен измениться после клика по кнопке логина."
 
 
 @pytest.mark.ui
@@ -52,7 +56,9 @@ def test_main_page_header_text(main_page: MainPage) -> None:
     with allure.step("Получить текст заголовка и сверить его с ожидаемым"):
         header_text = main_page.get_header_text()
         assert isinstance(header_text, str)
-        assert expected_header in header_text, "Текст заголовка главной страницы не соответствует ожидаемому."
+        assert (
+            expected_header in header_text
+        ), "Текст заголовка главной страницы не соответствует ожидаемому."
 
 
 @pytest.mark.ui
@@ -63,6 +69,6 @@ def test_login_button_is_visible(main_page: MainPage) -> None:
 
     with allure.step("Убедиться, что кнопка логина видима"):
         # Используем внутренний локатор страницы напрямую
-        assert main_page.is_visible("button#login-btn"), "Кнопка логина должна быть видимой на главной странице."
-
-
+        assert main_page.is_visible(
+            "button#login-btn"
+        ), "Кнопка логина должна быть видимой на главной странице."

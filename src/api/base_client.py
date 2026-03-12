@@ -42,7 +42,9 @@ class BaseApiClient:
         """
         self._config: Config = cfg if cfg is not None else config
         self._base_url: str = base_url or self._config.api_base_url
-        self._timeout: int = timeout if timeout is not None else self._config.request_timeout
+        self._timeout: int = (
+            timeout if timeout is not None else self._config.request_timeout
+        )
         self._session: requests.Session = requests.Session()
         # Явно просим у сервера JSON-ответы
         self._session.headers.update(
@@ -106,7 +108,11 @@ class BaseApiClient:
             method,
             url,
             params,
-            json.dumps(json_body, ensure_ascii=False) if json_body is not None else None,
+            (
+                json.dumps(json_body, ensure_ascii=False)
+                if json_body is not None
+                else None
+            ),
         )
 
         response = self._session.request(
@@ -142,5 +148,3 @@ class BaseApiClient:
                 return response_model.model_validate(data)
 
         return response
-
-

@@ -19,7 +19,9 @@ def test_create_pet(new_pet: Pet) -> None:
     Тест использует фикстуру `new_pet`, которая создаёт и валидирует питомца через API.
     """
     assert new_pet.id is not None, "ID питомца должен быть присвоен API."
-    assert new_pet.name.startswith("test-pet-"), "Имя питомца должно соответствовать тестовому шаблону."
+    assert new_pet.name.startswith(
+        "test-pet-"
+    ), "Имя питомца должно соответствовать тестовому шаблону."
     assert new_pet.status == PetStatus.AVAILABLE
 
 
@@ -52,7 +54,9 @@ def test_delete_pet(
         response: ApiResponse = pet_client.delete_pet(pet_id)
 
     assert response.status_code == 200
-    assert response.text == "Pet deleted", f"Ожидали текст 'Pet deleted', но получили: {response.text}"
+    assert (
+        response.text == "Pet deleted"
+    ), f"Ожидали текст 'Pet deleted', но получили: {response.text}"
 
     with allure.step("Попробовать получить удалённого питомца и ожидать 404"):
         # Мы намеренно ожидаем, что вызов завершится статусом != 200.
@@ -66,12 +70,16 @@ def test_delete_pet(
                 response_model=None,
             )
         except AssertionError as exc:
-            pytest.fail(f"Ожидали статус 404 при запросе удалённого питомца, получили другой статус: {exc}")
+            pytest.fail(
+                f"Ожидали статус 404 при запросе удалённого питомца, получили другой статус: {exc}"
+            )
 
 
 @pytest.mark.api
 @allure.title("Создание питомца с категорией и тегами")
-def test_create_pet_with_category_and_tags(pet_client: PetClient, _pet_id_counter: callable) -> None:
+def test_create_pet_with_category_and_tags(
+    pet_client: PetClient, _pet_id_counter: callable
+) -> None:
     """Проверить создание питомца с заполненными полями `category` и `tags`."""
     pet_id = _pet_id_counter()
     pet = Pet(
@@ -107,6 +115,6 @@ def test_get_non_existing_pet_returns_404(pet_client: PetClient) -> None:
                 response_model=None,
             )
         except AssertionError as exc:
-            pytest.fail(f"Ожидали статус 404 для несуществующего питомца, получили другой статус: {exc}")
-
-
+            pytest.fail(
+                f"Ожидали статус 404 для несуществующего питомца, получили другой статус: {exc}"
+            )

@@ -50,31 +50,31 @@ test_api:
       - allure-results-api
     expire_in: 1 week
 
-test_ui:
-  stage: test
-  image: "mcr.microsoft.com/playwright/python:v1.49.0-jammy"
-  variables:
-    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-  cache:
-    key: "$CI_JOB_NAME"
-    paths:
-      - .cache/pip
-      - .venv/
-  before_script:
-    - python --version
-    - python -m venv .venv
-    - source .venv/bin/activate
-    - pip install --upgrade pip
-    - pip install -r requirements.txt
-    - playwright install --with-deps
-  script:
-    - source .venv/bin/activate
-    - pytest -m ui --alluredir=allure-results-ui
-  artifacts:
-    when: always
-    paths:
-      - allure-results-ui
-    expire_in: 1 week
+# test_ui:
+#   stage: test
+#   image: "mcr.microsoft.com/playwright/python:v1.49.0-jammy" Сайт локальный - не будет работать в ci
+#   variables:
+#     PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+#   cache:
+#     key: "$CI_JOB_NAME"
+#     paths:
+#       - .cache/pip
+#       - .venv/
+#   before_script:
+#     - python --version
+#     - python -m venv .venv
+#     - source .venv/bin/activate
+#     - pip install --upgrade pip
+#     - pip install -r requirements.txt
+#     - playwright install --with-deps
+#   script:
+#     - source .venv/bin/activate
+#     - pytest -m ui --alluredir=allure-results-ui
+#   artifacts:
+#     when: always
+#     paths:
+#       - allure-results-ui
+#     expire_in: 1 week
 
 allure_report:
   stage: report

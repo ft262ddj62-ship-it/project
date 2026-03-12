@@ -65,7 +65,5 @@ class PetClient(BaseApiClient):
             method="DELETE",
             path=f"/pet/{pet_id}",
             expected_status=200,
-            #response_model=ApiResponse,
+            # response_model=ApiResponse,
         )
-
-

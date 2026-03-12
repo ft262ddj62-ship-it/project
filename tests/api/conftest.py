@@ -26,7 +26,11 @@ def pet_client(app_config: Config) -> PetClient:
     Returns:
         Инициализированный `PetClient`.
     """
-    return PetClient(base_url=app_config.api_base_url, timeout=app_config.request_timeout, cfg=app_config)
+    return PetClient(
+        base_url=app_config.api_base_url,
+        timeout=app_config.request_timeout,
+        cfg=app_config,
+    )
 
 
 @pytest.fixture(scope="session")
@@ -81,5 +85,3 @@ def new_pet(
             except AssertionError:
                 # Питомец мог быть уже удалён в самом тесте — игнорируем эту ошибку.
                 pass
-
-

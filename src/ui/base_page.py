@@ -3,9 +3,6 @@
 """
 
 from __future__ import annotations
-
-from typing import Optional
-
 import allure
 from playwright.sync_api import Locator, Page
 
@@ -147,4 +144,3 @@ class BasePage:
             Текущий заголовок страницы.
         """
         return self.page.title()
-

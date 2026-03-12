@@ -1,5 +1,3 @@
 """
 UI tests package.
 """
-
-

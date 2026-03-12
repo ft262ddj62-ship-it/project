@@ -82,6 +82,3 @@ def load_config() -> Config:
 
 # Синглтон-конфигурация, используемая во всём фреймворке
 config: Final[Config] = load_config()
-
-
-

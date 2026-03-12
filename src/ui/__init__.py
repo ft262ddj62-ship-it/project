@@ -1,5 +1,3 @@
 """
 UI page objects package.
 """
-
-

@@ -1,5 +1,3 @@
 """
 API tests package.
 """
-
-

@@ -1,0 +1,103 @@
+stages:
+  - lint
+  - test
+  - report
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PYTHON_VERSION: "3.11"
+
+cache:
+  key: "$CI_JOB_NAME"
+  paths:
+    - .cache/pip
+    - .venv/
+
+.default_python:
+  image: "python:${PYTHON_VERSION}"
+  before_script:
+    - python --version
+    - python -m venv .venv
+    - source .venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+
+lint:
+  stage: lint
+  extends: .default_python
+  script:
+    - source .venv/bin/activate
+    - flake8 src tests
+    - mypy src tests
+    - black --check src tests
+    - isort --check-only src tests
+  artifacts:
+    when: always
+    paths:
+      - lint-report.xml
+    expire_in: 1 week
+  allow_failure: false
+
+test_api:
+  stage: test
+  extends: .default_python
+  script:
+    - source .venv/bin/activate
+    - pytest -m api --alluredir=allure-results-api
+  artifacts:
+    when: always
+    paths:
+      - allure-results-api
+    expire_in: 1 week
+
+test_ui:
+  stage: test
+  image: "mcr.microsoft.com/playwright/python:v1.49.0-jammy"
+  variables:
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  cache:
+    key: "$CI_JOB_NAME"
+    paths:
+      - .cache/pip
+      - .venv/
+  before_script:
+    - python --version
+    - python -m venv .venv
+    - source .venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - playwright install --with-deps
+  script:
+    - source .venv/bin/activate
+    - pytest -m ui --alluredir=allure-results-ui
+  artifacts:
+    when: always
+    paths:
+      - allure-results-ui
+    expire_in: 1 week
+
+allure_report:
+  stage: report
+  image: node:20-alpine
+  needs:
+    - job: test_api
+      artifacts: true
+    - job: test_ui
+      artifacts: true
+  before_script:
+    - npm install -g allure-commandline --save-dev
+  script:
+    - mkdir -p merged-allure-results
+    - cp -r allure-results-api/* merged-allure-results/ || true
+    - cp -r allure-results-ui/* merged-allure-results/ || true
+    - allure generate merged-allure-results --clean -o allure-report
+  artifacts:
+    when: always
+    paths:
+      - allure-report
+    expire_in: 1 week
+  only:
+    - main
+    - master
+
+
